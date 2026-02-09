@@ -1,0 +1,31 @@
+@media screen and (max-width: 480px) {
+    body {
+    	font-size: 18px !important;
+    }
+	#column-3 { display: none }
+	#wrapper  { min-width: 100% !important; }
+	#menuDesplegable { display: none }
+	/*#u8644, #header { display: none }
+	#u8644, #header { width: 100% !important; }*/
+	#container, #content { width: 100% !important; }
+	#calcu > table { width: 100% !important; }
+	#calcu > table td { display: block; width: 100% !important }
+	
+	.dataTableSri { font-size: 18px !important; width: 100% !important}
+	.dataTableSri th { display: block; height: 30px; font-size: 18px !important; padding-top: 15px !important; width: 100% !important }
+	.dataTableSri td { display: block; height: 30px; font-size: 18px !important; padding-top: 15px !important; padding-bottom: 15px !important; width: 100% !important }
+	
+	table .slTD{ height: auto !important; }
+	
+	.filaImpar td { background: #ccc !important }
+	
+	#calcu table { width: 95% !important}
+	
+	#calcu td { display: block; margin-top: 15px; margin-bottom: 15px; width: 100% !important }
+	
+	#totalV1 td { display: block; height: auto !important; font-size: 18px !important; padding-top: 15px !important; width: 100% !important; text-align: left !important;}
+	#totalV td { display: block; height: auto !important; font-size: 18px !important; padding-top: 15px !important; width: 100% !important; text-align: left !important;}
+
+	#calcu input { width: 90% !important }
+	#calcu select { width: 90% !important }
+}

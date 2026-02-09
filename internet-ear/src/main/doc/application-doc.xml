@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<applicationDocs targetNamespace="http://wadl.dev.java.net/2009/02">
+    <doc xml:lang="en" title="Core de Servicios Canal Movil WADL">
+        Valores para los campos.
+        tipoPersona: N -> Natural, J -> Juridica
+        tipo: R -> Ruc, C -> Cédula, P -> Pasaporte
+        tipoDocumento: FAC -> FACTURA, NDV -> NOTA DE VENTA, LCB -> LIQUIDACION DE COMPRA DE BIENES O PRESTACION DE
+        SERVICIOS,
+        NDC -> NOTAS DE CREDITO, NDD -> NOTAS DE DEBITO, GDR -> GUIAS DE REMISION, CDR -> COMPROBANTE DE RETENCION,
+        BEP -> BOLETOS O ENTRADAS A ESPECTACULOS PUBLICOS, LCM -> LIQUIDACION DE COMPRA DE BIENES MUEBLES USADOS
+    </doc>
+</applicationDocs>

@@ -1,0 +1,6 @@
+//Undeploy -- sriinter08
+undeploy movil-servicios-internet-ear-4.6.0.ear
+
+
+//Deploy -- sriinter08
+deploy ../standalone/deployments/movil-servicios-internet-ear-4.7.0.ear --runtime-name=movil-servicios-internet-ear.ear --unmanaged

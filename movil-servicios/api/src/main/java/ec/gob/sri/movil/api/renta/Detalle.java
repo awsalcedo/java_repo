@@ -1,0 +1,30 @@
+package ec.gob.sri.movil.api.renta;
+
+import java.math.BigDecimal;
+
+public class Detalle {
+
+    private String nombre;
+    private BigDecimal valor;
+
+    public Detalle(String nombre, BigDecimal valor) {
+        this.nombre = nombre;
+        this.valor = valor;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public BigDecimal getValor() {
+        return valor;
+    }
+
+    public void setValor(BigDecimal valor) {
+        this.valor = valor;
+    }
+}

@@ -1,0 +1,18 @@
+EJB invocations from a remote client using JNDI
+https://docs.jboss.org/author/display/AS72/EJB+invocations+from+a+remote+client+using+JNDI
+
+Scoped EJB client contexts
+https://docs.jboss.org/author/display/AS72/Scoped+EJB+client+contexts
+
+EJB client API or remote-naming project
+https://docs.jboss.org/author/display/AS72/Remote+EJB+invocations+via+JNDI+-+EJB+client+API+or+remote-naming+project
+
+EJB invocations from a remote server instance
+https://docs.jboss.org/author/display/WFLY8/EJB+invocations+from+a+remote+server+instance
+
+Iniciar los servicios:
+
+root@uoemnc3004103:/usr/jboss/jboss-eap-4.3/jboss-as/bin$ nohup sh run.sh -c matriculacion -b 10.21.51.121 &
+root@uoemnc3004103:/usr/jboss/jboss-eap-4.3/jboss-as/bin$ nohup sh run.sh -c facturacion -b 10.21.51.121 &
+root@uoemnc3004103:/usr/jboss/jboss-eap-4.3/jboss-as/bin$ nohup sh run.sh -c renta -b 10.21.51.121 &
+root@uoemnc3004103:/usr/jboss/jboss-eap-6.2/bin$ nohup sh standalone.sh -c standalone.xml &

@@ -1,0 +1,152 @@
+image: busybox:latest
+ 
+stages:
+ - construccion-snapshot
+ - despliegue-testing-snapshot
+ - despliegue-preproduccion-snapshot
+ - sonar-snapshot
+ - construccion-release
+ - despliegue-pre-testing-release
+ - sonar-release
+
+variables:
+ JAVA_HOME : "/home/jboss/herramientas/jdk1.8.0_231"
+ M2_HOME : "/home/jboss/herramientas/apache-maven-3.6.3"
+ JAVA_HOME_SONAR : "/home/jboss/herramientas/jdk1.8.0_231"
+ M2_HOME_SONAR : "/home/jboss/herramientas/apache-maven-3.6.3"
+ GROUP_ID : "groupId"
+ ARTIFACT_ID : "artifactId"
+ ARTIFACT_ID1 : "artifactId"
+ ARTIFACT_ID2 : "artifactId" 
+ VERSION : "version"
+ PATH_ARTEFACTO : "pathArtefacto"
+ 
+
+generar-snapshot:
+ stage: construccion-snapshot
+ script:
+  - export JAVA_HOME=$JAVA_HOME
+  - export M2_HOME=$M2_HOME
+  - export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH
+  - mvn -Duser.name=$GITLAB_USER_LOGIN -Dmaven.test.skip clean install
+ when: manual
+ except:
+  - master
+ tags:
+  - construccion
+  
+
+publicar-snapshot-nexus:
+ stage: construccion-snapshot
+ script:
+  - export JAVA_HOME=$JAVA_HOME
+  - export M2_HOME=$M2_HOME
+  - export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH
+  - mvn -Duser.name=$GITLAB_USER_LOGIN clean -Dmaven.test.skip deploy
+ when: manual
+ except:
+  - master
+ tags:
+  - construccion
+  
+
+#preproduccion
+
+desplegar-snapshot-servicios-preproduccion-ear:
+ stage: despliegue-preproduccion-snapshot
+ script:
+  - GROUP_ID=$(xmllint --xpath "/*[name()='project']/*[name()='groupId']/text()" pom.xml)
+  - ARTIFACT_ID1=$(xmllint --xpath "/*[name()='project']/*[name()='artifactId']/text()" movil-servicios-internet-ear/pom.xml)  
+  - VERSION=$(xmllint --xpath "/*[name()='project']/*[name()='version']/text()" pom.xml)
+  - PATH_ARTEFACTO=$(pwd)/artefactos
+  - cd /home/jboss/integraciones/piDesa
+  - ./descargarArtefactoNexus.yml -e "repositorio=snapshot group_id=$GROUP_ID artifact_id=$ARTIFACT_ID1 extension=ear version=$VERSION nombre_final=movil-servicios-internet-ear-$VERSION.ear path=$PATH_ARTEFACTO"  
+  - ./actualizarArtefactosJBoss.yml -i ../conf/inventarioqa -e "hosts=sriinternet08-Movil_pre profile=jee7 path=$PATH_ARTEFACTO"
+ allow_failure: true
+ environment:
+  name: preproduccion
+ dependencies:
+  - publicar-snapshot-nexus
+ when: manual
+ except:
+  - master
+ tags:
+  - despliegue  
+  
+
+  
+sonar-snapshot:
+ stage: sonar-snapshot
+ script: 
+  - export JAVA_HOME=$JAVA_HOME_SONAR
+  - export M2_HOME=$M2_HOME_SONAR
+  - export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH
+  - mvn clean verify cobertura:cobertura dependency-check:aggregate sonar:sonar -Dcobertura.report.format=xml
+ allow_failure: true
+ when: manual
+ except:
+  - master
+ tags:
+  - cobertura
+  
+# Master
+generar-release:
+ stage: construccion-release
+ script:
+  - export JAVA_HOME=$JAVA_HOME
+  - export M2_HOME=$M2_HOME
+  - export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH
+  - mvn -Duser.name=$GITLAB_USER_LOGIN -Dmaven.test.skip clean install
+ when: manual
+ only:
+  - master
+ tags:
+  - construccion
+
+publicar-release-nexus:
+ stage: construccion-release
+ script:
+  - export JAVA_HOME=$JAVA_HOME
+  - export M2_HOME=$M2_HOME
+  - export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH
+  - mvn -Duser.name=$GITLAB_USER_LOGIN -Dmaven.test.skip deploy
+ when: manual
+ only:
+  - master
+ tags:
+  - construccion
+  
+desplegar-release-servicios-ear:
+ stage: despliegue-pre-release
+ script:
+  - GROUP_ID=$(xmllint --xpath "/*[name()='project']/*[name()='groupId']/text()" pom.xml)
+  - ARTIFACT_ID1=$(xmllint --xpath "/*[name()='project']/*[name()='artifactId']/text()" movil-servicios-internet-ear/pom.xml)  
+  - VERSION=$(xmllint --xpath "/*[name()='project']/*[name()='version']/text()" pom.xml)
+  - PATH_ARTEFACTO=$(pwd)/artefactos
+  - cd /home/jboss/integraciones/piDesa
+  - ./descargarArtefactoNexus.yml -e "repositorio=release group_id=$GROUP_ID artifact_id=$ARTIFACT_ID1 extension=ear version=$VERSION nombre_final=movil-servicios-internet-ear-$VERSION.ear path=$PATH_ARTEFACTO"  
+  - ./actualizarArtefactosJBoss.yml -i ../conf/inventarioqa -e "hosts=sriinternet08-Movil_pre profile=jee7 path=$PATH_ARTEFACTO"
+ allow_failure: true
+ environment:
+ dependencies:
+  - publicar-release-nexus
+ when: manual
+ only:
+  - master
+ tags:
+  - despliegue
+
+sonar-release:
+ stage: sonar-release
+ script:
+  - pwd   
+  - export JAVA_HOME=$JAVA_HOME_SONAR
+  - export M2_HOME=$M2_HOME_SONAR
+  - export PATH=$JAVA_HOME/bin:$M2_HOME/bin:$PATH  
+  - mvn clean verify cobertura:cobertura dependency-check:aggregate sonar:sonar -Dcobertura.report.format=xml
+ allow_failure: true
+ when: manual
+ only:
+  - master
+ tags:
+  - cobertura

@@ -1,0 +1,91 @@
+<div data-role="page" id="deudasPage" data-add-back-btn="true" class="paginaHija">
+	<script type="text/javascript">
+		(function () {
+			//SRIApp.CalculadoraHerencias.ViewModel.initConsultas();
+			$('#tipoIdentificacion').selectmenu();
+		})();
+	</script>
+	<header id="deudasHeader" data-role="header" data-position="fixed">
+		<div class="wrap">
+			<img src="images/sri_32.png" alt="SRI" style="float: right;" />
+		</div>
+	</header>
+	<section id="deudasContent" data-role="content">
+		<h1>Calculadora Herencias</h1>
+		<div class="contenidoDeudas">
+			<!--<div class="contMensajeSecundario" data-bind="if: consultaMensajeSecundario">
+				<div class="contenedor1585">
+					<div>
+						<div class="ui-grid-a gridDetalle info margenMensaje">
+							<div class="ui-block-a"><img src="images/information_azul.png" class="icono32">
+							</div>
+							<div class="ui-block-b" data-bind="text: consultaMensajeSecundario">consultaMensajeSecundario</div>
+						</div>
+					</div>
+				</div>
+			</div>-->
+			<div class="formulario">
+				<div class="controlesFormulario">
+					<label>Sociedad conyugal?:</label>
+					<div class="navbarTipoPersona">
+						<div data-role="navbar">
+							<ul>
+								<li><a id="tabNatural" href="#" class="" data-theme="c" data-bind="click: seleccionarTipoContibuyente.bind($data, 'natural'), css: tabNatural">Si</a>
+								</li>
+								<li><a id="tabJuridico" href="#" data-theme="c" data-bind="click: seleccionarTipoContibuyente.bind($data,'juridico'), css: tabJuridico">No</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<label for="tipoIdentificacion">Patrimonio familiar:</label>
+					<input type="text" name="identificacion" id="identificacion" class="mayusculas" data-clear-btn="true" data-bind="value: identificacion, attr: { maxlength: longitudIdentificacion, type: tipoCaja }" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required maxlength="200">
+					<label>Hereda vivienda?:</label>
+					<div class="navbarTipoPersona">
+						<div data-role="navbar">
+							<ul>
+								<li><a id="tabNatural" href="#" class="" data-theme="c" data-bind="click: seleccionarTipoContibuyente.bind($data, 'natural'), css: tabNatural">Si</a>
+								</li>
+								<li><a id="tabJuridico" href="#" data-theme="c" data-bind="click: seleccionarTipoContibuyente.bind($data,'juridico'), css: tabJuridico">No</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<label for="tipoIdentificacion">Avalúo de vivienda:</label>
+					<input type="text" name="identificacion" id="identificacion" class="mayusculas" data-clear-btn="true" data-bind="value: identificacion, attr: { maxlength: longitudIdentificacion, type: tipoCaja }" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required maxlength="200">
+
+					<label for="tipoIdentificacion">Herederos directos:</label>
+					<input type="text" name="identificacion" id="identificacion" class="mayusculas" data-clear-btn="true" data-bind="value: identificacion, attr: { maxlength: longitudIdentificacion, type: tipoCaja }" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required maxlength="200">
+					<label>Heredero directo es menor de edad?:</label>
+					<div class="navbarTipoPersona">
+						<div data-role="navbar">
+							<ul>
+								<li><a id="tabNatural" href="#" class="" data-theme="c" data-bind="click: seleccionarTipoContibuyente.bind($data, 'natural'), css: tabNatural">Si</a>
+								</li>
+								<li><a id="tabJuridico" href="#" data-theme="c" data-bind="click: seleccionarTipoContibuyente.bind($data,'juridico'), css: tabJuridico">No</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<label for="tipoIdentificacion">Herederos menores de edad:</label>
+					<input type="text" name="identificacion" id="identificacion" class="mayusculas" data-clear-btn="true" data-bind="value: identificacion, attr: { maxlength: longitudIdentificacion, type: tipoCaja }" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required maxlength="200">
+					<label>Heredero directo posee discapacidad?:</label>
+					<div class="navbarTipoPersona">
+						<div data-role="navbar">
+							<ul>
+								<li><a id="tabNatural" href="#" class="" data-theme="c" data-bind="click: seleccionarTipoContibuyente.bind($data, 'natural'), css: tabNatural">Si</a>
+								</li>
+								<li><a id="tabJuridico" href="#" data-theme="c" data-bind="click: seleccionarTipoContibuyente.bind($data,'juridico'), css: tabJuridico">No</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<label for="tipoIdentificacion">Herederos con discapacidad:</label>
+					<input type="text" name="identificacion" id="identificacion" class="mayusculas" data-clear-btn="true" data-bind="value: identificacion, attr: { maxlength: longitudIdentificacion, type: tipoCaja }" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required maxlength="200">
+					<div class="botonesFormulario">
+						<a href="#" data-role="button" data-bind="click: consultarDeudas" data-theme="a">Consultar</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

@@ -1,0 +1,34 @@
+image: busybox:latest
+
+stages:
+ - analisis-sonar
+ - construir-snapshot
+ - construir-release
+ - despliegue-snapshot-test
+ - despliegue-snapshot-pre
+ - despliegue-release-test
+ - despliegue-release-pre	
+
+#PARA GENERAR ARTEFACTOS Y REVISION DE SONAR
+variables:
+ JAVA_HOME : "/datos/data-qa/herramientas/jdk-repo/jdk1.8.0_261" #version_generar_artefacto
+ M2_HOME : "/datos/data-qa/herramientas/apache-maven/apache-maven-3.6.3" #version_mvn_generar_artefacto
+ JDK_PROYECTO: "JDK8" # jdk con el que se genera el proyecto
+ JBOSS_VERSION : 7 	#vesion de la instancia jboss
+ TAGS_DEPLOY : "despliegue"
+ TAGS_BUILD : "construccion"
+ TAGS_SONAR: "cobertura"
+ 
+#################################
+ PATH_POM : "internet-ear/" #carpeta donde se genera el artefacto si es sin modulos colocar la variable vacia
+ JBOSS_VERSION: 7 #JBOSS_VERSION
+ LISTA_HOST_TEST : "movil-servicios-internet-ear-test"  #nombre del grupo de IPs de los servidores. consultar en el inventario
+ LISTA_HOST_PRE : "movil-servicios-internet-ear-pre"
+ ################################
+
+include:
+  - project: 'QA/templates-yml'
+    file: 
+     - '/ci-cd/plantilla-gitlab-ci-build.yml'
+     - '/ci-cd/plantilla-gitlab-ci-sonar.yml'
+     - '/ci-cd/plantilla-gitlab-ci-deploy.yml'

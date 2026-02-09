@@ -1,0 +1,10 @@
+*/target/
+/.settings/
+*/.settings/
+/.project
+*/.project
+/.classpath
+*/.classpath
+*/.pmd
+/.pmd
+**/WEB-INF/

@@ -1,0 +1,6 @@
+Imagen sri_logo_ec.jpg obtenida desde:
+    http://revistaemprendedordeexito.com/ree/wp-content/uploads/2011/12/sri_logo_ec.jpg
+
+El Data URI que se encuentra en el archivo sri_logo_ec.txt corresponde a la imagen sri_logo_ec.jpg y fue generapo por:
+    http://dataurl.net/#dataurlmaker
+    http://dopiaza.org/tools/datauri/index.php

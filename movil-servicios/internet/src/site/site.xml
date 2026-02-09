@@ -1,0 +1,17 @@
+<project name="${project.name}">
+    <bannerLeft>
+        <name>Servicio de Rentas Internas</name>
+        <src>images/logosri.gif</src>
+        <href>http://www.sri.gob.ec</href>
+    </bannerLeft>
+    <body>
+        <menu name="Configuración del proyecto">
+            <item name="Wiki" href="http://${trac.base.url}/wiki"/>
+            <item name="Configuración ambiente de desarrollo"
+                  href="http://${trac.base.url}/wiki/ConfigAmbienteDesarrollo"/>
+            <item name="Roadmap" href="http://${trac.base.url}/roadmap"/>
+            <item name="Timeline" href="http://${trac.base.url}/timeline"/>
+        </menu>
+        <menu ref="reports"/>
+    </body>
+</project>

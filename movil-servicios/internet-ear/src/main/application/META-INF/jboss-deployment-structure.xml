@@ -1,0 +1,30 @@
+<jboss-deployment-structure xmlns="urn:jboss:deployment-structure:1.2">
+    <ear-subdeployments-isolated>true</ear-subdeployments-isolated>
+    <deployment>
+        <dependencies>
+            <module name="ec.gob.sri.movil" export="true"/>
+            <module name="deployment.genParametroAmbiente.jar" export="true"/>
+            <module name="deployment.adm.jar" export="true"/>
+            <module name="deployment.persona.jar" export="true"/>
+            <module name="deployment.acuerdos.jar" export="true"/>
+            <module name="deployment.admin-web-cliente.jar" export="true"/>
+            <module name="deployment.registro-civil-info.jar" export="true" />
+			<module name="deployment.genPlantillasDocumentos-core.jar" export="true" />
+			<module name="deployment.genGruposTrabajo-app.ear.genGruposTrabajo-core.jar" export="true" />
+			<module name="deployment.genMensajes-app.ear.genMensajes-core.jar" export="true" />
+<!--            <module name="deployment.client-declaraciones.jar" export="true"/>
+            <module name="deployment.client-rec-declaraciones-internet.jar" export="true"/>-->
+            <module name="deployment.consultas-renta-servicio-client.jar" export="true"/>
+            <!--<module name="deployment.mat-vehicular-client.jar" export="true"/> -->
+            <module name="deployment.mat-vehicular-internet-web-client.jar" export="true"/> 
+            <module name="deployment.ruc-client.jar" export="true"/>
+            <module name="deployment.seguimiento-tramites-client.jar" export="true"/>
+            <module name="deployment.sri-facturacion-servicio-cliente.jar" export="true"/>
+            <module name="deployment.comprobantes-electronicos-core-consulta-ear.ear" export="true" />
+            <module name="deployment.comprobantes-electronicos-core-consulta-ear.ear.comprobantes-electronicos-impl.jar" export="true"/>
+            <module name="deployment.comprobantes-electronicos-core-consulta-ear.ear.comprobantes-electronicos-persistencia.jar" export="true"/>       
+        </dependencies>
+        <exclusions>
+        </exclusions>
+    </deployment>
+</jboss-deployment-structure>
